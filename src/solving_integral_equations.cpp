@@ -48,14 +48,46 @@ double ChebyshevPolynomialsFirstKindRecursionRelation(int n, double x)
 	return T;
 }
 
+double ChebyshevPolynomialsFirstKind::ClenshawAlgorithm(int j, double x)
+{	
+	const int n = order;
+	double y = 0.0;
 
-double ChebyshevPolynomialsFirstKind::evaluate(double x)
+	if ( j==n+1 || j==n )
+	{
+		y = 0.0;
+	}
+	else
+	{
+		if ( j>=1 && j<=n-1)
+		{
+			y = 2*x*ClenshawAlgorithm(j+1, x) - ClenshawAlgorithm(j+2, x) + coefficients[j]; 
+		}
+		else
+		{
+			y = x*ClenshawAlgorithm(1, x) - ClenshawAlgorithm(2, x) + 0.5*coefficients[0]; 
+		}
+	}
+
+	return y;
+}
+
+
+double ChebyshevPolynomialsFirstKind::evaluateByDefinition(double x)
 {	
 	double f = -0.5*coefficients[0];
 	for (int i = 0; i < order; ++i)
 	{
 		f = f + coefficients[i]*ChebyshevPolynomialsFirstKindRecursionRelation(i, x);
 	}
+
+	return f;
+}
+
+
+double ChebyshevPolynomialsFirstKind::evaluate(double x)
+{	
+	double f = ClenshawAlgorithm(0, x);
 
 	return f;
 }

@@ -15,6 +15,8 @@ private:
 public:
 	ChebyshevPolynomialsFirstKind(vector<double> );
 	int getOrder(){ return order; }
+	double ClenshawAlgorithm(int , double );
+	double evaluateByDefinition(double );
 	double evaluate(double );
 };
 

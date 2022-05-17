@@ -54,6 +54,15 @@ double testFunction(double x, vector<double> &coeff, void * parameters)
 
 int main(void)
 {	
+/*
+	const int N = 5;
+	vector<double> coeff(N, 0.0);
+	coeff[4] = 1.0;
+	ChebyshevPolynomialsFirstKind f(coeff);
+
+	cout << f.evaluate(0.1) << "\n";
+*/
+
 
 	IntegralEquationWithOneFunctionExpansion func(&testFunction, NULL);
 
@@ -62,9 +71,9 @@ int main(void)
 	params.xMax = 1.0;
 	params.function = func;
 
-	const int dim = 5;
+	const int dim = 15;
 	vector<double> guesses(dim, 1.0);
-	find_root(dim, 1E-10, &guesses[0], &params, &solveIntegralEquationByCollocation, 2);
+	find_root(dim, 1E-8, &guesses[0], &params, &solveIntegralEquationByCollocation, 2);
 
 	for (int i = 0; i < dim; ++i)
 	{
