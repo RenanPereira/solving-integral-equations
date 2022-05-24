@@ -1,10 +1,9 @@
 #ifndef SOLVING_INTEGRAL_EQUATIONS_H
 #define SOLVING_INTEGRAL_EQUATIONS_H
 
+#include <gsl/gsl_vector.h>
+
 using namespace std;
-
-
-int gsl_vector_size(const gsl_vector * );
 
 
 class ChebyshevPolynomialsFirstKind
@@ -15,13 +14,11 @@ private:
 public:
 	ChebyshevPolynomialsFirstKind(vector<double> );
 	int getOrder(){ return order; }
+	double RecursionRelation(int , double );
 	double ClenshawAlgorithm(int , double );
 	double evaluateByDefinition(double );
 	double evaluate(double );
 };
-
-
-double ChebyshevPolynomialsFirstKindRecursionRelation(int , double );
 
 
 class OneVariableFunction
@@ -54,7 +51,7 @@ public:
 };
 
 
-struct integralEquationParameters
+struct solveIntegralEquationWithOneFunctionParameters
 {	
 	double xMin;
 	double xMax;
@@ -62,7 +59,13 @@ struct integralEquationParameters
 };
 
 
-int solveIntegralEquationByCollocation(const gsl_vector *, void *, gsl_vector *);
+int gsl_vector_size(const gsl_vector * );
+
+
+int solveIntegralEquationWithOneFunction(const gsl_vector *, void *, gsl_vector *);
+
+int solveIntegralEquationWithOneFunctionNEW(const gsl_vector *, void *, gsl_vector *);
+
 
 
 

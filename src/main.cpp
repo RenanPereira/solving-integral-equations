@@ -7,73 +7,85 @@
 #include <vector>
 #include <tuple>
 #include <omp.h>
-#include <gsl/gsl_chebyshev.h>
 #include <algorithm>
+#include <gsl/gsl_chebyshev.h>
 #include "root_solver.h"
 #include "integral.h"
 #include "grid.h"
 #include "solving_integral_equations.h"
+#include "integral_equations_examples.h"
 
 using namespace std;
 
 
-struct kernelParameters
+class humano
 {
-	vector<double> coefficients;
-	double variable;
+public:
+	double idade;
+	double altura;
+public:
+	humano(){};
+	humano(void* );
+
+};
+
+humano::humano(void* modelParams)
+{
+	idade = ((class humano *)(modelParams))->idade;
+	altura = ((class humano *)(modelParams))->altura;
 };
 
 
-double testFunctionIntegrand(double x, void *parameters)
-{   
-	vector<double> c = ((struct kernelParameters *)(parameters))->coefficients;
-	double y = ((struct kernelParameters *)(parameters))->variable;
 
-	ChebyshevPolynomialsFirstKind f(c);
-
-    double aux = ( 1.0/( 1.0 + pow(y-x,2) ) )*f.evaluate(x);
-
-    return aux;
-}
-
-
-double testFunction(double x, vector<double> &coeff, void * parameters)
+void teste(void *parameters)
 {
-	kernelParameters K;
-	K.coefficients = coeff;
-	K.variable = x;
-    double integral = integrate_QAGS_PRO("teste", -1, 1, &K, &testFunctionIntegrand, 2000, 1E-8, 1E-8);
+	class humano exemplo(parameters);
 
-    ChebyshevPolynomialsFirstKind func(coeff);
-
-	double f = func.evaluate(x) + integral - 1.0;
-
-	return f;
+	cout << exemplo.idade << "\t" << exemplo.altura << "\n";
 }
 
 
 int main(void)
 {	
+
 /*
-	const int N = 5;
-	vector<double> coeff(N, 0.0);
+	const int N = 15;
+	vector<double> coeff(N, 1.0);
 	coeff[4] = 1.0;
 	ChebyshevPolynomialsFirstKind f(coeff);
 
+
+	//START COUNTING TIME
+    double start_s = omp_get_wtime();
+
 	cout << f.evaluate(0.1) << "\n";
+
+	//STOP CLOCK AND PRINT RUN TIME
+    double stop_s = omp_get_wtime();
+    double run_time = (stop_s-start_s);
+    std::cout << "Run Time: " << run_time << std::endl;
 */
 
 
-	IntegralEquationWithOneFunctionExpansion func(&testFunction, NULL);
+	//build integral equation with one function expansion
+	IntegralEquationExampleParameters exampleParams;
+	exampleParams.integrationPrecision = 1E-9;
+	exampleParams.lowerIntegrationBound = 0.0;
+	exampleParams.upperIntegrationBound = +1.0;
+	IntegralEquationWithOneFunctionExpansion equationToSolve(&integralEquationExample6, &exampleParams);
 
-	integralEquationParameters params;
+
+
+	solveIntegralEquationWithOneFunctionParameters params;
 	params.xMin = 0.0;
-	params.xMax = 1.0;
-	params.function = func;
+	params.xMax = +1.0;
+	params.function = equationToSolve;
 
-	const int dim = 15;
-	vector<double> guesses(dim, 1.0);
-	find_root(dim, 1E-8, &guesses[0], &params, &solveIntegralEquationByCollocation, 2);
+
+	const int dim = 10;
+	vector<double> guesses(dim, 0.0);
+	guesses[0] = 2.0;
+	find_root(dim, 1E-7, &guesses[0], &params, &solveIntegralEquationWithOneFunctionNEW, 2);
 
 	for (int i = 0; i < dim; ++i)
 	{
@@ -82,15 +94,23 @@ int main(void)
 	cout << "\n";
 
 
+	ChebyshevPolynomialsFirstKind f(guesses);
+
 	int N = 20;
 	OneDimensionalGrid grid(params.xMin, params.xMax, N);
 	for (int i = 0; i < N; ++i)
 	{	
 		double x = grid.getGridPoint(i);
-		cout << x << "\t" << testFunction(x, guesses, NULL) << "\n";
+		cout << x << "\t" << equationToSolve.evaluate(x, guesses) << "\t" << f.evaluate(x) - integralEquationExample6ExactSolution(x) << "\n";
 	}
 
 
+
+	class humano renan;
+	renan.idade = 22;
+	renan.altura = 180;
+
+	teste(&renan);
 
 
 
