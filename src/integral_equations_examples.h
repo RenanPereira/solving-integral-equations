@@ -14,56 +14,83 @@ struct IntegralEquationExampleParameters
 };
 
 
-double integralEquationExample1Integrand(double , void *);
+double integralEquationExample1CPFKIntegrand(double , void *);
 
-double integralEquationExample1(double , vector<double> &, void * );
+double integralEquationExample1CPFK(double , vector<double> &, void * );
+
+
+double integralEquationExample2CPFKIntegrand(double , void *);
+
+double integralEquationExample2CPFK(double , vector<double> &, void * );
+
+
+double integralEquationExample3CPFKIntegrand(double , void *);
+
+double integralEquationExample3CPFK(double , vector<double> &, void * );
+
+
+double integralEquationExample4CPFKIntegrand(double , void *);
+
+double integralEquationExample4CPFK(double , vector<double> &, void * );
+
+
+double integralEquationExample5CPFKIntegrand(double , void *);
+
+double integralEquationExample5CPFK(double , vector<double> &, void * );
+
+
+double integralEquationExample6CPFKIntegrand(double , void *);
+
+double integralEquationExample6CPFK(double , vector<double> &, void * );
+
+
+double integralEquationExample7CPFKIntegrand(double , void *);
+
+double integralEquationExample7CPFK(double , vector<double> &, void * );
+
+
+double integralEquationExample8CPFKIntegrand(double , void *);
+
+double integralEquationExample8CPFK(double , vector<double> &, void * );
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 
 double integralEquationExample1ExactSolution(double );
 
-
-double integralEquationExample2Integrand(double , void *);
-
-double integralEquationExample2(double , vector<double> &, void * );
-
 double integralEquationExample2ExactSolution(double );
-
-
-double integralEquationExample3Integrand(double , void *);
-
-double integralEquationExample3(double , vector<double> &, void * );
 
 double integralEquationExample3ExactSolution(double );
 
-
-double integralEquationExample4Integrand(double , void *);
-
-double integralEquationExample4(double , vector<double> &, void * );
-
 double integralEquationExample4ExactSolution(double );
 
-
-double integralEquationExample5Integrand(double , void *);
-
-double integralEquationExample5(double , vector<double> &, void * );
-
 double integralEquationExample5ExactSolution(double );
-
-
-double integralEquationExample6Integrand(double , void *);
-
-double integralEquationExample6(double , vector<double> &, void * );
 
 double integralEquationExample6ExactSolution(double );
 
 
-double integralEquationExample7Integrand(double , void *);
-
-double integralEquationExample7(double , vector<double> &, void * );
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
-double integralEquationExample8Integrand(double , void *);
+struct IntegralEquationExampleSEParameters
+{	
+	double integrationPrecision;
+	double lowerIntegrationBound;
+	double upperIntegrationBound;
 
-double integralEquationExample8(double , vector<double> &, void * );
+	SeriesExpansion1D *functionSeries;
+	double externalVariable;
+};
+
+double integralEquationExample1SEIntegrand(double , void *);
+
+double integralEquationExample1SE(double , SeriesExpansion1D& , void * );
+
+
+double integralEquationExample2SEIntegrand(double , void *);
+
+double integralEquationExample2SE(double , SeriesExpansion1D& , void * );
 
 
 #endif
